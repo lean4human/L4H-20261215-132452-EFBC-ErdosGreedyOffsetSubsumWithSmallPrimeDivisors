@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "aad23da8a025587f4fe81e82a2371b10c4be300e87f0afcbae22dc96766f5bdf",
-      "source": {
-        "revision": "5509db6f08a316611ee0483408cb7280b0c51517",
-        "path": "README.md",
-        "sha256": "ed997745fd09b47f55bf2617f595e7307872b51d11eef9e4fc8a72be5982d1b4",
-        "authors": [
-          "Thomas F. Bloom"
-        ],
-        "locator": "Thomas F. Bloom, Erdős Problems, no. 460. Final sentence of the main statement, the restriction by a prime divisor at most the offset.",
-        "prior_credit": "Thomas F. Bloom edits the index and supplies the wording used here. The exact proposer and first date of this formulation remain unverified. Erdős and Graham attribute the historical question to work of Roger B. Eggleton, Paul Erdős and John L. Selfridge. Page 91 of their book gives three divergence questions using different initial data and coprimality tests, with the upper endpoint left unstated. The Formal Conjectures transcription fixes the same-offset reading for this target."
-      },
       "reading": {
         "en": {
           "statement": "Let $n$ be a positive integer. Start with the offset $a_0=0$, and prescribe $a_1=1$. For each $k\\ge 2$, choose the least integer $a_k$ with $a_{k-1}<a_k<n$ such that $\\gcd(n-a_k,n-a_i)=1$ for every $0\\le i<k$. Stop when no such offset exists. Let $A(n)$ be the set of selected offsets with $0<a<n$.\n\nDefine the subsum\n\n$$\\sum_{\\substack{a\\in A(n)\\\\ \\exists\\,p\\ \\mathrm{prime},\\ p\\le a,\\ p\\mid n-a}}\\frac{1}{a}$$\n\nDoes this subsum tend to $+\\infty$ as $n\\to\\infty$?",
@@ -35,7 +23,43 @@
           "title": "Erdős 第 460 题中差值含小素因子的贪心偏移量倒数子和",
           "value": "固定保留零偏移互素测试的有限贪心规则，单独考察对应差值含不超过偏移量的素因子的各项。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "n=1 时正偏移集合为空，Lean 的 n=0 延拓也为空。偏移 1 在 n>1 时预置，但没有素数≤1。n−a=1 时也没有合格素因子。写法保留 p≤a，其中等号要成为见证会和对零的互素要求矛盾。",
+        "correspondence": {
+          "conclusion": "对每一个实数阈值 C，都存在自然数 N，使每个 n≥N 的实数子和都至少为 C。",
+          "correspondence": "在候选 t 之前，递归前缀恰是那时的已选集合，故下一次插入就是最小的合格候选。严格截断后的已选集合经同偏移素因子检验，与题面双语公式使用同一个指标集。",
+          "definitions": "递归的前缀从 {0} 开始并预置 1，随后按递增次序检查候选与所有已选偏移的差值是否互素。第二个筛选对每个已选偏移 a 要求存在素数 p≤a 整除 n−a。",
+          "hypotheses": "题面令 n 取正整数，要求正偏移严格小于 n，并对 1 之后的候选检查包括零偏移在内的全部既选值。Lean 在自然数上取极限，最终进入正整数区间。",
+          "reviewer": "site-review-w9uAcTWwe4H6b-xV6PgjjKX4yDAEegRJb71wOOSf6HQ",
+          "scope": "冻结命题对应现行有限表述的第一项限制子问。总体倒数和与互补子集的发散各是独立问题，历史版所用的初始值和互素范围由引文保留。",
+          "source_statement": "Erdős Problems 第 460 题主陈述末句询问，将严格小于 n 的正贪心偏移限制到差值含不超过该偏移的素因子后，倒数子和是否趋于正无穷。"
+        },
+        "dependencies": "结论使用冻结目标里的前缀、截断和筛选，并用 Mathlib 的自然数互素、实数有限和及 atTop 极限表示。固定版 Formal Conjectures 的 parts.ii 是同下标解读和命题范围的对照。",
+        "domains": "Lean 使用自然数作为 n、偏移和素数的类型，并用实数计算倒数与子和。在求和域内 n−a≥1，自然数减法与普通整数差值一致。",
+        "evidence": {
+          "audit_sha256": "1f85cc623a8f19007044b3241415fed410a082fd8e4ec6df5bdd7eeccc97f12c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "92146bd93286c5606daa8f35e6baa3e3979c6a9257198d3f1b39296d6ad367b6"
+        },
+        "nonvacuity": "n=8 时已选正偏移为 1、3、5、7，其中偏移 5 通过素数 3 的整除检验，子和为五分之一。",
+        "preparer": "site-publication-5509db6f08a316611ee0483408cb7280b0c51517",
+        "reviewer": "site-review-w9uAcTWwe4H6b-xV6PgjjKX4yDAEegRJb71wOOSf6HQ",
+        "source_sha256": "ed997745fd09b47f55bf2617f595e7307872b51d11eef9e4fc8a72be5982d1b4",
+        "target_digest": "aad23da8a025587f4fe81e82a2371b10c4be300e87f0afcbae22dc96766f5bdf"
+      },
+      "source": {
+        "authors": [
+          "Thomas F. Bloom"
+        ],
+        "locator": "Thomas F. Bloom, Erdős Problems, no. 460. Final sentence of the main statement, the restriction by a prime divisor at most the offset.",
+        "path": "README.md",
+        "prior_credit": "Thomas F. Bloom edits the index and supplies the wording used here. The exact proposer and first date of this formulation remain unverified. Erdős and Graham attribute the historical question to work of Roger B. Eggleton, Paul Erdős and John L. Selfridge. Page 91 of their book gives three divergence questions using different initial data and coprimality tests, with the upper endpoint left unstated. The Formal Conjectures transcription fixes the same-offset reading for this target.",
+        "revision": "5509db6f08a316611ee0483408cb7280b0c51517",
+        "sha256": "ed997745fd09b47f55bf2617f595e7307872b51d11eef9e4fc8a72be5982d1b4"
+      },
+      "state": "ready",
+      "target_digest": "aad23da8a025587f4fe81e82a2371b10c4be300e87f0afcbae22dc96766f5bdf"
     }
   }
 }

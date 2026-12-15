@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "0 参与互素检验并被最后的正性筛选去掉。n=1 时扫描只保留初始状态，再筛成空集，准确实现预置的 1 不进入有限求和域的约定。",
+      "clause": "en-greedy-cutoff",
+      "conclusion": "从初值起归纳扫描步数可得，每一步完成后递归前缀等于已选值与零偏移组成的集合，最后的筛选给出题面中的 A(n)。",
+      "definitions": "递归第零步为 {0}。递增扫描接受 1，之后只插入与每个既选值相应的差值都互素的候选，第一次插入的合格候选即为题面要求的最小值。",
+      "dependencies": "索引主陈述给出 a₀=0、a₁=1、对全部 0≤i<k 的互素要求和 0<a_i<n 的求和范围。固定版转写第 35–45 行采用相同扫描与截断。",
+      "hypotheses": "搜索最后一个候选 n−1，最终取 0<a<n 的偏移。在每个候选 t≥2 的检验中，零偏移仍在前缀，因此必须有 gcd(n−t,n)=1。",
+      "nonvacuity": "n=6 时，候选 2 的差值为 4，与 n−1 即 5 互素，却因 gcd(4,6)=2 被零偏移的检验排除，故该检验有实际作用。",
+      "quantifiers": "每个正整数 n 各自确定一个贪心前缀。对每个候选 t≥2，接受条件遍历此前选中的每一个偏移 b。",
+      "scope_and_credit": "此递归从 Bloom 索引的有限范围取得正偏移。索引附注所述 1980 年表述从 a₀=n 开始，互素检验的下标从 1 开始。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "p≤a 的写法包含等号。若选中 a=p，则 p≥2 且 p∣n−a，会推出 p∣n，违反与零偏移的互素条件。a=1 或 n−a=1 均无法提供合格素因子，空和为零。",
+      "clause": "en-prime-divisor-subsum",
+      "conclusion": "Lean 有限和的每个元素和对应权重都与双语子和公式相同，故对每个正整数 n 两种表述的子和数值相同。",
+      "definitions": "erdos460HasSmallPrimeDivisor 表达存在性。Finset 对 erdos460Selected n 作筛选，再对每个保留偏移取实数倒数求和。",
+      "dependencies": "固定版 Formal Conjectures 第 48–49 行以同一个偏移定义 Proper，第 57–59 行先筛再求和。第 77–80 行将此和用于索引末句的第一问。",
+      "hypotheses": "筛选和取倒数使用同一个 a，并继承已经施加的 0<a<n，所以 n−a 为正且实数倒数的分母非零。",
+      "nonvacuity": "n=8 且 a=5 时，差值 3 与此前已选的差值 8、7、5 均互素，故 a=5 被选中并以 p=3 为见证贡献五分之一。",
+      "quantifiers": "对每个 a∈A(n)，存在一个自然数 p，且 p 是素数、p≤a 并且 p 整除 n−a 时，恰计入一次实数倒数 1/a。",
+      "scope_and_credit": "当前条款仅纳入含小素因子的项。在同一有限偏移集合上，对这一存在条件取否定得到索引另问的补集。此子句采用索引所链接的转写所明确的同偏移读法。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean 在 n=0 取空和，在 n=1 也取空和，这两个有限位置均不改变 atTop 极限。",
+      "clause": "en-divergence",
+      "conclusion": "该 Tendsto 命题恰是双语题面所问的当 n 趋于无穷时子和趋于正无穷。",
+      "definitions": "Filter.Tendsto erdos460Subsum Filter.atTop Filter.atTop 把输入端的自然数和输出端的实数同时取向上滤子。",
+      "dependencies": "固定版 Formal Conjectures 第 77–80 行以 properSum true 为函数并用同样的两个 atTop。命题的真假由所定义的全部有限子和决定。",
+      "hypotheses": "自然数中的正整数是最终区间，阈值 N 必要时可增至 1。每个参与极限的函数值由前两条对应的有限实数子和定义。",
+      "nonvacuity": "每个阈值 N 之后仍有自然数输入，且子和并非恒零，因为 n=8 的子和为五分之一。这一有限例仅检验定义的取值。",
+      "quantifiers": "对每个实数 C，存在自然数 N，使所有自然数 n≥N 的子和都满足子和≥C。",
+      "scope_and_credit": "此极限属于索引第一项限制子问及固定版的 parts.ii。索引所提补集对应 parts.iii，其极限另行询问。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "0 参与互素检验并被最后的正性筛选去掉。n=1 时扫描只保留初始状态，再筛成空集，准确实现预置的 1 不进入有限求和域的约定。",
+      "clause": "zh-greedy-cutoff",
+      "conclusion": "从初值起归纳扫描步数可得，每一步完成后递归前缀等于已选值与零偏移组成的集合，最后的筛选给出题面中的 A(n)。",
+      "definitions": "递归第零步为 {0}。递增扫描接受 1，之后只插入与每个既选值相应的差值都互素的候选，第一次插入的合格候选即为题面要求的最小值。",
+      "dependencies": "索引主陈述给出 a₀=0、a₁=1、对全部 0≤i<k 的互素要求和 0<a_i<n 的求和范围。固定版转写第 35–45 行采用相同扫描与截断。",
+      "hypotheses": "搜索最后一个候选 n−1，最终取 0<a<n 的偏移。在每个候选 t≥2 的检验中，零偏移仍在前缀，因此必须有 gcd(n−t,n)=1。",
+      "nonvacuity": "n=6 时，候选 2 的差值为 4，与 n−1 即 5 互素，却因 gcd(4,6)=2 被零偏移的检验排除，故该检验有实际作用。",
+      "quantifiers": "每个正整数 n 各自确定一个贪心前缀。对每个候选 t≥2，接受条件遍历此前选中的每一个偏移 b。",
+      "scope_and_credit": "此递归从 Bloom 索引的有限范围取得正偏移。索引附注所述 1980 年表述从 a₀=n 开始，互素检验的下标从 1 开始。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "p≤a 的写法包含等号。若选中 a=p，则 p≥2 且 p∣n−a，会推出 p∣n，违反与零偏移的互素条件。a=1 或 n−a=1 均无法提供合格素因子，空和为零。",
+      "clause": "zh-prime-divisor-subsum",
+      "conclusion": "Lean 有限和的每个元素和对应权重都与双语子和公式相同，故对每个正整数 n 两种表述的子和数值相同。",
+      "definitions": "erdos460HasSmallPrimeDivisor 表达存在性。Finset 对 erdos460Selected n 作筛选，再对每个保留偏移取实数倒数求和。",
+      "dependencies": "固定版 Formal Conjectures 第 48–49 行以同一个偏移定义 Proper，第 57–59 行先筛再求和。第 77–80 行将此和用于索引末句的第一问。",
+      "hypotheses": "筛选和取倒数使用同一个 a，并继承已经施加的 0<a<n，所以 n−a 为正且实数倒数的分母非零。",
+      "nonvacuity": "n=8 且 a=5 时，差值 3 与此前已选的差值 8、7、5 均互素，故 a=5 被选中并以 p=3 为见证贡献五分之一。",
+      "quantifiers": "对每个 a∈A(n)，存在一个自然数 p，且 p 是素数、p≤a 并且 p 整除 n−a 时，恰计入一次实数倒数 1/a。",
+      "scope_and_credit": "当前条款仅纳入含小素因子的项。在同一有限偏移集合上，对这一存在条件取否定得到索引另问的补集。此子句采用索引所链接的转写所明确的同偏移读法。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean 在 n=0 取空和，在 n=1 也取空和，这两个有限位置均不改变 atTop 极限。",
+      "clause": "zh-divergence",
+      "conclusion": "该 Tendsto 命题恰是双语题面所问的当 n 趋于无穷时子和趋于正无穷。",
+      "definitions": "Filter.Tendsto erdos460Subsum Filter.atTop Filter.atTop 把输入端的自然数和输出端的实数同时取向上滤子。",
+      "dependencies": "固定版 Formal Conjectures 第 77–80 行以 properSum true 为函数并用同样的两个 atTop。命题的真假由所定义的全部有限子和决定。",
+      "hypotheses": "自然数中的正整数是最终区间，阈值 N 必要时可增至 1。每个参与极限的函数值由前两条对应的有限实数子和定义。",
+      "nonvacuity": "每个阈值 N 之后仍有自然数输入，且子和并非恒零，因为 n=8 的子和为五分之一。这一有限例仅检验定义的取值。",
+      "quantifiers": "对每个实数 C，存在自然数 N，使所有自然数 n≥N 的子和都满足子和≥C。",
+      "scope_and_credit": "此极限属于索引第一项限制子问及固定版的 parts.ii。索引所提补集对应 parts.iii，其极限另行询问。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "92146bd93286c5606daa8f35e6baa3e3979c6a9257198d3f1b39296d6ad367b6",
+  "repository": "lean4human/L4H-20261215-132452-EFBC-ErdosGreedyOffsetSubsumWithSmallPrimeDivisors",
+  "reviewer_operation": "site-review-w9uAcTWwe4H6b-xV6PgjjKX4yDAEegRJb71wOOSf6HQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "索引快照中主陈述末句沿用前面的有限范围和含零偏移的贪心规则。末句混用了 i 和 j。索引所链接的 Formal Conjectures 固定版在 Proper 与 parts.ii 中用同一偏移 a 执行整除检验和倒数取值，并在 parts.iii 单列互补子集。逐项归纳递增扫描得到严格截断内的同一已选集合，再以同一存在条件筛选并取实数倒数，给出每个正整数 n 上相等的子和。自然数域额外的 n=0 对最终行为无影响，因此所问的发散与冻结命题等价。索引把历史问题追溯到 Eggleton、Erdős 与 Selfridge 的工作，由 Bloom 编辑的现行有限措辞的首提归属仍待核实。",
+  "source_digest": "ed997745fd09b47f55bf2617f595e7307872b51d11eef9e4fc8a72be5982d1b4",
+  "target_id": "proposition"
+}
