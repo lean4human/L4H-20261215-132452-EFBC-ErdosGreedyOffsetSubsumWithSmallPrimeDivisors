@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-132452-EFBC-ErdosGreedyOffsetSubsumWithSmallPrimeDivisors",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "aad23da8a025587f4fe81e82a2371b10c4be300e87f0afcbae22dc96766f5bdf",
+      "source": {
+        "revision": "2f8ba4ee59fed2c4023139cb18e9e2fea6e58428",
+        "path": "README.md",
+        "sha256": "2722a6989cef793e8c5ba9d02ca666239da0702a51542deec920ff9db85516f6",
+        "authors": [
+          "Thomas F. Bloom"
+        ],
+        "locator": "Thomas F. Bloom, Erdős Problems, no. 460. Final sentence of the main statement, the restriction by a prime divisor at most the offset.",
+        "prior_credit": "Thomas F. Bloom edits the index and supplies the wording used here. The exact proposer and first date of this formulation remain unverified. Erdős and Graham attribute the historical question to work of Roger B. Eggleton, Paul Erdős and John L. Selfridge. Page 91 of their book gives three divergence questions using different initial data and coprimality tests, with the upper endpoint left unstated. The Formal Conjectures transcription fixes the same-offset reading for this target."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $n$ be a positive integer. Start with the offset $a_0=0$, and prescribe $a_1=1$. For each $k\\ge 2$, choose the least integer $a_k$ with $a_{k-1}<a_k<n$ such that $\\gcd(n-a_k,n-a_i)=1$ for every $0\\le i<k$. Stop when no such offset exists. Let $A(n)$ be the set of selected offsets with $0<a<n$.\n\nDefine the subsum\n\n$$\\sum_{\\substack{a\\in A(n)\\\\ \\exists\\,p\\ \\mathrm{prime},\\ p\\le a,\\ p\\mid n-a}}\\frac{1}{a}$$\n\nDoes this subsum tend to $+\\infty$ as $n\\to\\infty$?",
+          "title": "Erdős Problem 460 on the reciprocal subsum for greedy shifts with small prime divisors",
+          "value": "The target isolates the contribution of selected offsets whose translates have a prime divisor at most the offset, under the finite greedy rule that compares against zero."
+        },
+        "zh": {
+          "statement": "取正整数 $n$。置偏移量 $a_0=0$，并预先选定 $a_1=1$。对每个 $k\\ge 2$，在满足 $a_{k-1}<a_k<n$ 的整数中，选取使所有 $0\\le i<k$ 都有 $\\gcd(n-a_k,n-a_i)=1$ 的最小 $a_k$。没有符合条件的偏移量时停止。记 $A(n)$ 为所选偏移量中满足 $0<a<n$ 的集合。\n\n定义子和\n\n$$\\sum_{\\substack{a\\in A(n)\\\\ \\exists\\,p\\ \\text{为素数},\\ p\\le a,\\ p\\mid n-a}}\\frac{1}{a}$$\n\n当 $n\\to\\infty$ 时，这个子和是否趋于 $+\\infty$？",
+          "title": "Erdős 第 460 题中差值含小素因子的贪心偏移量倒数子和",
+          "value": "固定保留零偏移互素测试的有限贪心规则，单独考察对应差值含不超过偏移量的素因子的各项。"
+        }
+      }
+    }
+  }
 }
